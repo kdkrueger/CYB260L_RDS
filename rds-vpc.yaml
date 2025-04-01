@@ -1,0 +1,95 @@
+# Description of what this change includes: rds
+# Revision number 5
+# Date: 04/01/2025
+# Description of what this change includes: with GPT Chat creation
+# Revision number 4
+# Date03/25/2025
+AWSTemplateFormatVersion: '2010-09-09'
+Description: CloudFormation template to create a VPC in the US-West-2 region spanning 3 AZs
+
+Resources:
+  RdsInstance:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      VPCSecurityGroups:
+      - <SECURITY-GROUP-ID>
+      AllocatedStorage: '5'
+      DBInstanceClass: db.t3.micro
+      DBInstanceIdentifier: playground-db
+      Engine: MySQL
+      MasterUsername: Admin
+      MasterUserPassword: CloudAcademy123!
+
+  VPC:
+    Type: 'AWS::EC2::VPC'
+    Properties: 
+      CidrBlock: '10.0.0.0/16'
+      EnableDnsSupport: 'true'
+      EnableDnsHostnames: 'true'
+      InstanceTenancy: 'default'
+      Tags:
+        - Key: 'Name'
+          Value: 'VPC-artshu1938'
+
+  SubnetAZ1:
+    Type: 'AWS::EC2::Subnet'
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: '10.0.1.0/24'
+      AvailabilityZone: 'us-west-2a'
+      MapPublicIpOnLaunch: 'true'
+      Tags:
+        - Key: 'Name'
+          Value: 'VPC-artshu1938-Subnet-AZ1'
+
+  SubnetAZ2:
+    Type: 'AWS::EC2::Subnet'
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: '10.0.2.0/24'
+      AvailabilityZone: 'us-west-2b'
+      MapPublicIpOnLaunch: 'true'
+      Tags:
+        - Key: 'Name'
+          Value: 'VPC-artshu1938-Subnet-AZ2'
+
+  SubnetAZ3:
+    Type: 'AWS::EC2::Subnet'
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: '10.0.3.0/24'
+      AvailabilityZone: 'us-west-2c'
+      MapPublicIpOnLaunch: 'true'
+      Tags:
+        - Key: 'Name'
+          Value: 'VPC-artshu1938-Subnet-AZ3'
+
+  InternetGateway:
+    Type: 'AWS::EC2::InternetGateway'
+    Properties:
+      Tags:
+        - Key: 'Name'
+          Value: 'VPC-artshu1938-IGW'
+
+  AttachIGW:
+    Type: 'AWS::EC2::VPCGatewayAttachment'
+    Properties:
+      VpcId: !Ref VPC
+      InternetGatewayId: !Ref InternetGateway
+
+Outputs:
+  VPCId:
+    Description: 'VPC ID'
+    Value: !Ref VPC
+
+  SubnetAZ1Id:
+    Description: 'Subnet in AZ1'
+    Value: !Ref SubnetAZ1
+
+  SubnetAZ2Id:
+    Description: 'Subnet in AZ2'
+    Value: !Ref SubnetAZ2
+
+  SubnetAZ3Id:
+    Description: 'Subnet in AZ3'
+    Value: !Ref SubnetAZ3
