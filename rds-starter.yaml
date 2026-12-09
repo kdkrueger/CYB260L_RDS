@@ -1,11 +1,12 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: Amazon Relational Database Service (RDS) Instance Template
+
 Resources:
   RdsInstance:
     Type: AWS::RDS::DBInstance
     Properties:
       VPCSecurityGroups:
-      - <SECURITY-GROUP-ID>
+        - sg-sg-0b30be3cfac19ac39
       AllocatedStorage: '5'
       DBInstanceClass: db.t3.micro
       DBInstanceIdentifier: playground-db
